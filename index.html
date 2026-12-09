@@ -1484,7 +1484,14 @@ document.querySelectorAll("[data-open]").forEach(function (b) {
   });
   document.getElementById("doc-close").addEventListener("click", function () { dlg.close(); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-  if (!window.claude || !window.claude.use) return;
+  if (!window.claude || !window.claude.use) {
+    // Plain web host (GitHub Pages): an ordinary file download works.
+    dl.hidden = false;
+    dl.addEventListener("click", function () {
+      var a = document.createElement("a"); a.href = current.pdf; a.download = current.file; a.click();
+    });
+    return;
+  }
   window.claude.use("downloads").then(function (downloads) {
     if (!downloads) return;
     dl.hidden = false;
